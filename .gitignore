@@ -1,0 +1,9 @@
+# Данные PostgreSQL
+/pg_data/
+
+# Файлы IDE
+.vscode/
+
+# Дополнительные скрипты, не требуемые в задании
+find_free_port.py
+erd.puml

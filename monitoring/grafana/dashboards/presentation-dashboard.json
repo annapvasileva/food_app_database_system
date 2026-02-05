@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "This dashboard works with postgres_exporter for prometheus",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Average CPU Usage (%)",
+      "targets": [
+        {
+          "expr": "100 - avg by (instance) (rate(node_cpu_seconds_total{mode=\"idle\"}[1m]) * 100)",
+          "legendFormat": "CPU - {{instance}}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Average Memory Usage (%)",
+      "targets": [
+        {
+          "expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100",
+          "legendFormat": "Memory - {{instance}}",
+          "refId": "B"
+        }
+      ],
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Query Execution Time (ms)",
+      "targets": [
+        {
+          "expr": "avg by (query_name) (rate(samsung_food_query_duration_seconds_sum[5m])) / avg by (query_name) (rate(samsung_food_query_duration_seconds_count[5m]))",
+          "legendFormat": "{{query_name}}",
+          "refId": "C"
+        }
+      ],
+      "gridPos": { "x": 0, "y": 9, "w": 24, "h": 10 }
+    }
+  ],
+  "title": "Postgres & Host Metrics",
+  "uid": "postgres-metrics",
+  "version": 1
+}
